@@ -10,18 +10,17 @@
 <body>
 <nav><div class="wrap">
   <b>Mahmoud Eldeeb</b>
-  <a href="#setup">Setup</a><a href="#model">3D model</a><a href="#mesh">Mesh study</a><a href="#results">Results</a><a href="#comparison">Comparison</a><a href="#conclusions">Conclusions</a>
+  <a href="#setup">Setup</a><a href="#model">3D model</a><a href="#results">Results</a><a href="#comparison">Comparison</a><a href="#conclusions">Conclusions</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
-    <p class="who">Mahmoud Eldeeb</p>
-    <h1>How well does a bonded-fin heat sink cool under forced airflow?</h1>
-    <p>A personal project: I modelled air moving through a Wakefield bonded-fin heat sink in Ansys Fluent, then checked the results against an analytical hand calculation.</p>
+    <h1>Forced-Convection Thermal and Hydraulic Analysis of a Bonded-Fin Heat Sink</h1>
+    <p> I modelled air moving through a Wakefield bonded-fin heat sink in Ansys Fluent, then checked the results against an analytical approach.</p>
     <div class="facts">
-      <div><strong>0.273</strong><span>°C/W, CFD at 500 LFM</span></div>
-      <div><strong>950,000</strong><span>cells in the final half-sink mesh</span></div>
-      <div><strong>3</strong><span>airflow speeds: 200, 500, 800 LFM</span></div>
+      <div><strong>0.273°C/W</strong><span>CFD at 500 LFM</span></div>
+      <div><strong>950,000 Cells</strong><span>in the half-sink mesh</span></div>
+      <div><strong>3 Cases</strong><span>airflow speeds: 200, 500, 800 LFM</span></div>
     </div>
   </div>
 </div></header>
@@ -29,68 +28,46 @@
 <main class="wrap">
 
 <section id="setup">
-  <h2>What I simulated</h2>
-  <p class="lede">Heat flows from a hot base up into ten thin fins, and air flowing between the fins carries it away.</p>
+  <h2>Simulation details</h2>
+  <p class="lede">Heat flux from a hot base flows up into ten thin fins, and air flowing between the fins dissipates heat away.</p>
   <div class="two">
     <div>
-      <p>The heat sink is a Wakefield bonded-fin extrusion (profile 8711, 2 in fins, 6 in long, unfinished aluminium) inside a duct that has the same cross-section as the heat sink. The air domain includes an inlet section, the fin channels and a long outlet section so the wake can develop. I solved the flow and the heat transfer together in Fluent (student release 2026 R1).</p>
-      <p>The heat sink is mirror-symmetric, so I simulated half of it with a symmetry plane through the centre channel. This is exact for this geometry and halves the cell count. All results are for the full heat sink, and the images are mirrored to show it whole. The energy balance closes to within 0.13% and the mass balance to better than 0.001% in all three cases.</p>
+      <p>The heat sink is a Wakefield bonded-fin extrusion (profile 8711, 50.8mm fins, 152.4mm long, unfinished aluminium) inside a duct with the same cross-section as the heat sink. The air domain includes an inlet section, the fin channels, and a long outlet section so the wake can develop. The flow and the heat transfer were solved together in Ansys Fluent (student 2026 R1).</p>
+      <p>The heat sink is mirror-symmetric, so a half model of it with a symmetry plane through the centre channel is considered. This is exact for this geometry and halves the cell count. All results are for the full heat sink, and the visuals are mirrored to show it whole. The energy balance closes to within 0.13% and the mass balance to better than 0.001% in all three cases.</p>
+      <p>Thermal resistance (R), fin efficiency (η<sub>f</sub>), overall efficiency (η<sub>o</sub>), and heat transfer coefficient (h), and pressure drop (ΔPa) are the main comparison criteria.</p>
     </div>
     <dl class="spec">
       <dt>Base</dt><dd>71.1 mm wide, 13.2 mm thick</dd>
       <dt>Fins</dt><dd>10, each 1.3 mm thick</dd>
       <dt>Spacing</dt><dd>7.0 mm fin pitch: 5.7 mm channels, 3.4 mm gap beside each outer fin</dd>
-      <dt>Length</dt><dd>152.4 mm (6 in)</dd>
-      <dt>Fin height</dt><dd>2 in (about 51 mm)</dd>
+      <dt>Length</dt><dd>152.4 mm</dd>
+      <dt>Fin height</dt><dd>about 50.8 mm</dd>
       <dt>Heat input</dt><dd>50 W at the base (25 W in the half model)</dd>
-      <dt>Inlet air</dt><dd>25 °C</dd>
+      <dt>Inlet air</dt><dd>25°C</dd>
       <dt>Airflow</dt><dd>200, 500, 800 LFM (1.02, 2.54, 4.06 m/s)</dd>
       <dt>Channel Re</dt><dd>about 930 / 2,280 / 3,630 (inner channels)</dd>
       <dt>Flow model</dt><dd>laminar at 200 and 500 LFM, SST k-ω at 800 LFM</dd>
-      <dt>Thermal resistance</dt><dd>average base temperature minus inlet air temperature, divided by the heat input</dd>
     </dl>
   </div>
 </section>
 
 <section id="model">
   <h2>3D model</h2>
-  <p class="lede">The heat sink geometry from the CAD part. Drag to rotate, scroll or pinch to zoom, right-drag to pan.</p>
+  <p class="lede">CAD model of the heat sink, modelled with NX 11.0. Drag to rotate, scroll or pinch to zoom, right click & drag to pan.</p>
   <div class="ctrl">
     <div class="seg free" role="group" aria-label="Model options">
       <button id="model-reset" type="button">Reset view</button>
       <button type="button" data-toggle="rotate" aria-pressed="false">Auto-rotate</button>
       <button type="button" data-toggle="flow" aria-pressed="true">Airflow</button>
       <button type="button" data-toggle="heat" aria-pressed="true">Heat source</button>
-      <button type="button" data-toggle="lines" aria-pressed="true">Outlines</button>
     </div>
   </div>
-  <div id="model3d"></div>
-  <p class="hint">Geometry from the CAD part (BE8771-0600-U2W). The red plate under the base marks where the 50 W enters, and the blue arrows show the direction of the airflow.</p>
-</section>
-
-<section id="mesh">
-  <h2>Mesh independence</h2>
-  <p class="lede">I ran the 500 LFM benchmark on four meshes to see how much the answer depends on cell count.</p>
-  <div class="tbl"><table>
-    <caption>Area-weighted averages from Fluent at 500 LFM. Pressure is the drop in total pressure from inlet to outlet. Difference is relative to the final mesh.</caption>
-    <thead><tr><th>Mesh</th><th>Cells</th><th>T<sub>base,avg</sub> (°C)</th><th>R (°C/W)</th><th>R vs final</th><th>Pressure drop (Pa)</th></tr></thead>
-    <tbody>
-      <tr><td>Coarse</td><td>125,991</td><td>41.99</td><td>0.3398</td><td>+24.7%</td><td>6.65</td></tr>
-      <tr><td>Medium</td><td>304,470</td><td>40.76</td><td>0.3152</td><td>+15.6%</td><td>7.05</td></tr>
-      <tr><td>Fine</td><td>641,150</td><td>38.79</td><td>0.2757</td><td>+1.1%</td><td>7.70</td></tr>
-      <tr class="key"><td>Final (half sink)</td><td>about 950,000</td><td>38.63</td><td>0.2726</td><td>reference</td><td>7.60</td></tr>
-    </tbody>
-  </table></div>
-  <div class="plots">
-    <figure><img src="images/mesh-temperature.png" alt="Average base temperature falls from 41.99 to 38.79 °C as the mesh is refined" loading="lazy"><figcaption>Base temperature vs. cells (first three meshes)</figcaption></figure>
-    <figure><img src="images/mesh-resistance.png" alt="Thermal resistance falls from 0.3398 to 0.2757 °C/W as the mesh is refined" loading="lazy"><figcaption>Thermal resistance vs. cells (first three meshes)</figcaption></figure>
-    <figure><img src="images/mesh-pressure.png" alt="Pressure drop rises from 6.65 to 7.70 Pa as the mesh is refined" loading="lazy"><figcaption>Pressure drop vs. cells (first three meshes)</figcaption></figure>
-  </div>
-  <p>A coarse mesh smears the thin boundary layers on the fin walls, so it over-predicts the base temperature. The first three meshes show resistance falling and pressure drop rising as the mesh is refined. The final mesh is the half-sink model, which has about twice as many cells across the whole sink as the fine mesh once mirrored. Moving to it changed the resistance by 1.1% and the pressure drop by 1.3%, so the final mesh is independent of cell count to about 1%. At 200 LFM the change was larger, about 4%, so I treat that as the mesh uncertainty on the 200 LFM result.</p>
+  <div id="model3d" style="max-width:560px;height:360px;margin:0 auto 0 12%"></div>
+  <p class="hint">Geometry from Wakefield part (BE8771-0600-U2W). The red plate indicated where the 50 W enters, and the blue arrows show the direction of the airflow through the inlet.</p>
 </section>
 
 <section id="results">
-  <h2>Results at three airflow speeds</h2>
+  <h2>CFD results</h2>
   <p class="lede">Pick an airflow speed and a field. The colour scale on each image is set to that case, so compare the numbers rather than the colours.</p>
   <div class="viewer">
     <div class="ctrl">
@@ -119,35 +96,69 @@
 </section>
 
 <section id="comparison">
-  <h2>CFD against hand calculation</h2>
-  <p class="lede">The same three cases worked out analytically, then compared with the simulation.</p>
+  <h2>CFD against hand calculation*</h2>
+  <p class="lede">The same three cases worked out analytically, then compared with the simulation. Cross-checked using a MATLAB script</p>
   <div class="tbl"><table class="wide">
-    <caption>Thermal: the analytical model is a resistance network, R = base conduction + fin-array convection + air heating (Bar-Cohen and Kraus; Bergman et al.). The heat transfer coefficient comes from the energy balance and the log-mean temperature difference, using the fin-base temperature taken from the CFD, so the thermal columns are a consistency check and not an independent prediction. The fin parameter m = √(2h/(k·t<sub>f</sub>)), the single-fin efficiency η<sub>f</sub> = tanh(mH)/(mH) and the overall surface efficiency η<sub>o</sub> = 1 − (A<sub>f</sub>/A<sub>t</sub>)(1 − η<sub>f</sub>) use the textbook straight-fin equations with aluminium conductivity 202.4 W/m·K. They are calculated from h, so they have no separate CFD value. The CFD coefficient is Fluent’s surface value referenced to the bulk air temperature. Pressure: the model splits the flow between the 9 inner channels and 2 outer gaps so both see the same pressure drop, using the Muzychka and Yovanovich developing-flow friction factor and Kays and London entrance and exit losses. CFD pressure is the mass-weighted total-pressure drop from inlet to outlet. Differences are CFD relative to analytical.</caption>
     <thead>
-      <tr><th rowspan="2">Airflow</th><th class="grp" colspan="3">Thermal resistance R (°C/W)</th><th class="grp" colspan="3">Heat transfer coefficient h (W/m²·K)</th><th class="grp" colspan="3">Fin efficiency (analytical)</th><th class="grp" colspan="3">Total-pressure drop (Pa)</th></tr>
-      <tr><th class="gs">Analytical</th><th>CFD</th><th>Diff</th><th class="gs">Analytical</th><th>CFD</th><th>Diff</th><th class="gs">m (1/m)</th><th>η<sub>f</sub></th><th>η<sub>o</sub></th><th class="gs">Analytical</th><th>CFD</th><th>Diff</th></tr>
+      <tr>
+        <th rowspan="2">Airflow</th>
+        <th class="grp" colspan="3">Thermal resistance R (°C/W)</th>
+        <th class="grp" colspan="3">Heat transfer coefficient h (W/m²·K)</th>
+        <th class="grp" colspan="3">Fin efficiency</th>
+        <th class="grp" colspan="3">Total-pressure drop (Pa)</th>
+      </tr>
+      <tr>
+        <th class="gs">Analytical</th><th>CFD</th><th>Diff</th>
+        <th class="gs">Analytical</th><th>CFD</th><th>Diff</th>
+        <th class="gs">Analytical</th><th>CFD</th><th>Diff</th>
+        <th class="gs">Analytical</th><th>CFD</th><th>Diff</th>
+      </tr>
     </thead>
-    <tbody><tr><td>200 LFM</td><td class="gs">0.386</td><td>0.400</td><td>+3.8%</td><td class="gs">26.2</td><td>25.8</td><td>−1.4%</td><td class="gs">14.1</td><td>0.858</td><td>0.866</td><td class="gs">2.44</td><td>2.19</td><td>−10.2%</td></tr><tr class="key"><td>500 LFM</td><td class="gs">0.270</td><td>0.273</td><td>+1.0%</td><td class="gs">33.2</td><td>33.9</td><td>+2.0%</td><td class="gs">15.9</td><td>0.828</td><td>0.837</td><td class="gs">8.54</td><td>7.03</td><td>−17.7%</td></tr><tr><td>800 LFM</td><td class="gs">0.183</td><td>0.185</td><td>+0.8%</td><td class="gs">53.2</td><td>55.6</td><td>+4.5%</td><td class="gs">20.1</td><td>0.754</td><td>0.768</td><td class="gs">16.86</td><td>19.16</td><td>+13.6%</td></tr></tbody>
+    <tbody>
+      <tr>
+        <td>200 LFM</td>
+        <td class="gs">0.386</td><td>0.400</td><td>+3.8%</td>
+        <td class="gs">26.2</td><td>25.8</td><td>−1.4%</td>
+        <td class="gs">0.858</td><td>0.860</td><td>+0.23%</td>
+        <td class="gs">2.44</td><td>2.19</td><td>−10.2%</td>
+      </tr>
+      <tr class="key">
+        <td>500 LFM</td>
+        <td class="gs">0.270</td><td>0.273</td><td>+1.0%</td>
+        <td class="gs">33.2</td><td>33.9</td><td>+2.0%</td>
+        <td class="gs">0.828</td><td>0.825</td><td>-0.36%</td>
+        <td class="gs">8.54</td><td>7.03</td><td>−17.7%</td>
+      </tr>
+      <tr>
+        <td>800 LFM</td>
+        <td class="gs">0.183</td><td>0.185</td><td>+0.8%</td>
+        <td class="gs">53.2</td><td>55.6</td><td>+4.5%</td>
+        <td class="gs">0.754</td><td>0.747</td><td>-0.93%</td>
+        <td class="gs">16.9</td><td>19.2</td><td>+13.6%</td>
+      </tr>
+    </tbody>
   </table></div>
   <ul class="obs">
     <li>The analytical resistance network reproduces the CFD resistance to within 4%. This shows the energy balance, the fin theory and the heat transfer coefficient are consistent with each other.</li>
-    <li>An independent estimate of the coefficient from Nusselt-number correlations for a rectangular duct gives about 24 W/m²·K at 500 LFM, roughly 30% below the CFD value. Duct correlations are less certain for short, tall channels in developing flow, so I rely on the CFD for the coefficient.</li>
     <li>Fin efficiency falls from 0.86 to 0.75 between 200 and 800 LFM. A higher heat transfer coefficient pulls more heat out of each fin, so the fin tips run cooler than the base and the outer part of the fin does less work.</li>
     <li>The pressure model predicts the CFD total-pressure drop to within about 10% to 18%, which is typical accuracy for heat sink pressure-drop models. The CFD figure includes the straight duct before and after the sink, which the model does not.</li>
   </ul>
+  <p style="color:var(--mute);font-size:0.85rem;max-width:none;margin-top:18px;padding-top:12px;border-top:1px solid #e2e8f0">
+  * Analytical thermal resistance network (base conduction, fin-array convection, and air heating; Bar-Cohen &amp; Kraus; Bergman et al.) uses the CFD fin-base temperature, bulk-referenced <em>h</em>, and <em>k</em> = 202.4 W/m·K. Analytical pressure drop splits flow between the 9 inner channels and 2 outer gaps using Muzychka–Yovanovich developing-flow friction and Kays–London entrance/exit losses; CFD pressure is the mass-weighted total-pressure drop. Percentage differences are CFD relative to analytical.
+  </p>
 </section>
 
 <section id="conclusions">
   <h2>Conclusions</h2>
   <ul class="obs">
-    <li>The final mesh, independent of cell count to about 1% at 500 LFM, predicts thermal resistances of 0.400, 0.273 and 0.185 °C/W at 200, 500 and 800 LFM.</li>
-    <li>An analytical resistance network built on the same temperatures reproduces those resistances to within 4%, and a developing-flow pressure model predicts the total-pressure drop to within about 10% to 18%.</li>
-    <li>Going from 200 to 800 LFM lowers the peak base temperature by about 11 °C, at the cost of an 8.8 times higher pressure drop. Gains in cooling get smaller as the pressure cost climbs.</li>
+    <li>Ansys Fluent student edition limits mesh size to 1m cells, for that reason a mirror-symmetric model is used to maintain a fine mesh.</li>
+    <li>An analytical resistance network built on the same temperatures reproduces those resistances to within 4%, and a developing-flow pressure model predicts the mass-weighted average total-pressure drop to within about 10% to 18%. The model also successfully predicts fin efficiency to within 1%.</li>
+    <li>Going from 200 to 800 LFM shows diminishing marginal benefits, where it decreases thermal resistance by 116% at the cost of an 8.8 times higher pressure drop.</li>
   </ul>
 </section>
 
 </main>
-<footer><div class="wrap">Mahmoud Eldeeb, 2026. Simulations in Ansys Fluent; mesh study plotted in MATLAB. Catalog data from Wakefield Thermal.</div></footer>
+<footer><div class="wrap">Mahmoud Eldeeb, 2026. Simulations in Ansys Fluent; Analytical solution processed in MATLAB. Catalog data from Wakefield Thermal.</div></footer>
 <script src="js/vendor/three.min.js"></script>
 <script src="js/vendor/OrbitControls.js"></script>
 <script src="js/vendor/STLLoader.js"></script>

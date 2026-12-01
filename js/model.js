@@ -46,7 +46,6 @@
     rotate:function(on){controls.autoRotate=on;},
     flow:function(on){flow.visible=on;},
     heat:function(on){heat.visible=on;},
-    lines:function(on){outlines.visible=on;}
   };
   document.querySelectorAll("[data-toggle]").forEach(function(b){
     b.addEventListener("click",function(){
