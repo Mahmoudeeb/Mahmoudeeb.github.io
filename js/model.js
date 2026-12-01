@@ -35,7 +35,7 @@
   camera.position.copy(home);
   var controls=new T.OrbitControls(camera,renderer.domElement);
   controls.target.copy(target);controls.enableDamping=true;controls.dampingFactor=0.08;
-  controls.minDistance=80;controls.maxDistance=700;controls.autoRotateSpeed=1.2;controls.update();
+  controls.minDistance=80;controls.maxDistance=700;controls.autoRotate=true;controls.autoRotateSpeed=1.2;controls.update();
   function size(){
     var w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
     renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
