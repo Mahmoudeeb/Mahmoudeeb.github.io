@@ -25,7 +25,7 @@
         image: "projects/heatsink-cfd/images/b-3d.png"
       },
       {
-        title: "Thermo-Mechanical SMA Fin Actuation in PCM Storage",
+        title: "Thermo-Mechanical Fin Actuation in PCM Storage",
         summary: "Coupled C UDFs and dynamic meshing in Ansys Fluent for thermally actuated annular fins.",
         meta: "2026 \u00B7 Ansys Fluent (C UDFs) \u00B7 MATLAB",
         url: "projects/sma-fin-pcm/index.html",
@@ -39,7 +39,7 @@
         {
           title: "Latent Heat Thermal Energy Storage (LHTES) Optimization",
           summary: "Enthalpy\u2013porosity CFD methodology, independence verification, and Taguchi DoE optimization.",
-          meta: "Ongoing \u00B7 Advisor: Prof. Dr. \u00D6zg\u00FCr Bayer (METU)",
+          meta: "Advisor: Prof. Dr. \u00D6zg\u00FCr Bayer (METU)",
           url: "research/lhtes-optimization/index.html"
         }
       ],
