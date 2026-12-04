@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Thermo-Mechanical SMA Fin Actuation in PCM Storage schematic">
+  <rect width="800" height="500" fill="#ffffff"/>
+  <rect x="28" y="28" width="744" height="444" fill="#fbfcfd" stroke="#d9e0e5" stroke-width="2"/>
+
+  <!-- Axisymmetric HTF Wall -->
+  <rect x="84" y="84" width="44" height="332" fill="#12212c"/>
+  <text x="106" y="255" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" transform="rotate(-90 106 255)">HTF TUBE WALL</text>
+
+  <!-- PCM Shell Boundary -->
+  <rect x="128" y="84" width="384" height="332" fill="#f4f6f8" stroke="#12212c" stroke-width="2"/>
+
+  <!-- Downward Gravity Arrow -->
+  <line x1="484" y1="102" x2="484" y2="152" stroke="#12212c" stroke-width="2.2"/>
+  <polygon points="478,148 490,148 484,160" fill="#12212c"/>
+  <text x="495" y="132" fill="#12212c" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">g</text>
+
+  <!-- Subtle Deformed Mesh Lines (downward) -->
+  <g stroke="#c9d2d8" stroke-width="1.2" fill="none">
+    <path d="M 128,126 C 240,126 335,128 440,132 L 512,132"/>
+    <path d="M 128,160 C 240,160 335,168 440,176 L 512,176"/>
+    <path d="M 128,236 C 240,236 335,258 440,282 L 512,282"/>
+    <path d="M 128,292 C 240,292 335,310 440,328 L 512,328"/>
+    <path d="M 128,354 C 240,354 335,364 440,372 L 512,372"/>
+    <line x1="205" y1="84" x2="205" y2="416"/>
+    <line x1="285" y1="84" x2="285" y2="416"/>
+    <line x1="365" y1="84" x2="365" y2="416"/>
+    <line x1="445" y1="84" x2="445" y2="416"/>
+  </g>
+
+  <!-- Melt Envelope around downward-actuated fin -->
+  <path d="M 128,138 C 245,140 365,146 444,174 C 488,202 490,278 460,312 C 375,346 250,340 128,334 Z" fill="#c9411c" fill-opacity="0.16" stroke="#c9411c" stroke-width="2" stroke-dasharray="6 4"/>
+
+  <!-- Static Baseline Fin (ghost dashed) -->
+  <rect x="128" y="188" width="270" height="14" fill="#53636f" fill-opacity="0.22" stroke="#53636f" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <!-- Thermally Actuated SMA Fin (bends downward) -->
+  <path d="M 128,188 C 228,188 310,210 392,272 L 385,284 C 306,224 224,202 128,202 Z" fill="#c9411c" stroke="#12212c" stroke-width="1.8"/>
+
+  <!-- Downward Deflection Arrow -->
+  <path d="M 404,196 Q 422,232 400,264" fill="none" stroke="#1c6e8c" stroke-width="2.5"/>
+  <polygon points="395,259 406,265 394,274" fill="#1c6e8c"/>
+
+  <!-- Right-side UDF Loop Diagram -->
+  <rect x="544" y="84" width="198" height="58" rx="4" fill="#ffffff" stroke="#12212c" stroke-width="2"/>
+  <text x="643" y="109" text-anchor="middle" fill="#12212c" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700">DEFINE_INIT</text>
+  <text x="643" y="128" text-anchor="middle" fill="#53636f" font-family="Segoe UI, Arial, sans-serif" font-size="12">Initial state &amp; UDM fields</text>
+
+  <line x1="643" y1="142" x2="643" y2="174" stroke="#12212c" stroke-width="2"/>
+  <polygon points="638,170 648,170 643,179" fill="#12212c"/>
+
+  <rect x="544" y="182" width="198" height="68" rx="4" fill="#12212c"/>
+  <text x="643" y="210" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700">DEFINE_ADJUST</text>
+  <text x="643" y="231" text-anchor="middle" fill="#c4d0d7" font-family="Segoe UI, Arial, sans-serif" font-size="12">Local T &#x2192; SMA strain</text>
+
+  <line x1="643" y1="250" x2="643" y2="282" stroke="#c9411c" stroke-width="2.5"/>
+  <polygon points="638,278 648,278 643,287" fill="#c9411c"/>
+
+  <rect x="544" y="290" width="198" height="68" rx="4" fill="#ffffff" stroke="#c9411c" stroke-width="2.5"/>
+  <text x="643" y="318" text-anchor="middle" fill="#c9411c" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700">DEFINE_GRID_MOTION</text>
+  <text x="643" y="339" text-anchor="middle" fill="#53636f" font-family="Segoe UI, Arial, sans-serif" font-size="12">Smooth dynamic mesh</text>
+
+  <!-- Loop back arrow -->
+  <path d="M 742,324 L 758,324 L 758,216 L 748,216" fill="none" stroke="#1c6e8c" stroke-width="2"/>
+  <polygon points="752,211 752,221 742,216" fill="#1c6e8c"/>
+
+  <!-- Caption Labels -->
+  <text x="148" y="108" fill="#12212c" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">2D Axisymmetric PCM Domain</text>
+  <text x="148" y="394" fill="#53636f" font-family="Segoe UI, Arial, sans-serif" font-size="13">Dashed: Static baseline fin &#x00B7; Solid orange: Actuated SMA fin</text>
+  <text x="544" y="394" fill="#1c6e8c" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Coupled C UDF Loop</text>
+</svg>

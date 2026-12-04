@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahmoud Eldeeb | LHTES Optimization Research</title>
+  <meta name="description"
+    content="Numerical methodology, enthalpy-porosity CFD modeling, verification protocol, and Taguchi DoE optimization workflow for Latent Heat Thermal Energy Storage (LHTES).">
+  <link rel="stylesheet" href="../../assets/css/study.css">
+</head>
+
+<body>
+
+  <!-- ===== Top Navigation Bar ===== -->
+  <nav>
+    <div class="wrap">
+      <a class="nav-brand" href="../../index.html">Mahmoud Eldeeb</a>
+      <a class="nav-section" href="../index.html">Research</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#physics">Physics</a>
+      <a href="#verification">Verification</a>
+      <a href="#optimization">Taguchi DoE</a>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Banner (edit text freely) ===== -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <p class="hero-eyebrow">Ongoing Undergraduate Research &middot; METU</p>
+      <h1>Latent Heat Thermal Energy Storage (LHTES) Optimization</h1>
+      <p class="hero-lead">
+        A structured numerical methodology combining transient enthalpy&ndash;porosity CFD modeling,
+        grid and time-step verification, and Taguchi Design of Experiments to evaluate
+        thermal enhancement against hydraulic trade-offs.
+      </p>
+      <div class="facts">
+        <div><strong>Prof. Dr. &Ouml;zg&uuml;r Bayer</strong><span>Faculty Advisor</span></div>
+        <div><strong>Enthalpy&ndash;Porosity</strong><span>ANSYS Fluent Phase-Change Solver</span></div>
+        <div><strong>L<sub>9</sub> DoE</strong><span>Taguchi Parameter Optimization</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== 1. 5-Stage Methodology Workflow ===== -->
+    <section id="workflow">
+      <h2>Methodology workflow</h2>
+      <p class="lede">
+        Overview of how each stage in the research is conducted.
+      </p>
+
+      <ol class="flow" aria-label="5-stage LHTES research workflow">
+        <li class="flow-step">
+          <span class="flow-num">Stage 01</span>
+          <span class="flow-title">Literature Research</span>
+          <span class="flow-sub">Review of existing LHTES configurations and experimental benchmarks</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Stage 02</span>
+          <span class="flow-title">CAD &amp; Parametric Meshing</span>
+          <span class="flow-sub">Parametric CAD geometry generation and structured meshing</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Stage 03</span>
+          <span class="flow-title">Grid &amp; Time-Step Independence</span>
+          <span class="flow-sub">Spatial &amp; temporal convergence checks</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Stage 04</span>
+          <span class="flow-title">Enthalpy&ndash;Porosity Transient CFD</span>
+          <span class="flow-sub">Coupled natural convection &amp; melting solver</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Stage 05</span>
+          <span class="flow-title">Taguchi DoE Optimization</span>
+          <span class="flow-sub">L<sub>9</sub> array &amp; parametric optimization</span>
+        </li>
+      </ol>
+    </section>
+
+      <!-- ===== 2. Physics & Solver Setup ===== -->
+      <section id="physics">
+        <h2>Physics &amp; solver setup</h2>
+        <p class="lede">
+          Transient solid&ndash;liquid phase change coupled with buoyancy-driven natural convection in ANSYS Fluent.
+        </p>
+        <div class="two">
+          <div>
+            <p>
+              In LHTES units, heat transfer begins as pure thermal
+              conduction across the solid phase-change material (PCM) adjacent to the heated wall. Once a
+              thin liquid layer forms, density gradients drive laminar natural convection currents that
+              accelerate melting in the upper domain.
+            </p>
+            <p>
+              To capture the moving solid&ndash;liquid interface on a fixed grid without explicit interface
+              tracking, the solver adopts the enthalpy&ndash;porosity formulation. Each cell
+              is assigned a liquid fraction scalar between 0 (solid) and 1 (liquid),
+              while a porous mushy-zone momentum sink progressively damps fluid velocities back to zero as
+              the material solidifies.
+              To deal with the density variations of the PCM as it melts/solidifies, the Boussinesq approximation is
+              used.
+            </p>
+            <div class="note">
+              <strong>Disclaimer: </strong> This page focuses exclusively on the numerical methodology, solver physics,
+              verification protocol, and statistical
+              optimization workflow. The geometry, parameters, progress, and results will be uploaded soon.
+            </div>
+          </div>
+          <dl class="spec">
+            <dt>Institution</dt>
+            <dd>Middle East Technical University (METU)</dd>
+            <dt>Advisor</dt>
+            <dd>Prof. Dr. &Ouml;zg&uuml;r Bayer</dd>
+            <dt>Solver</dt>
+            <dd>ANSYS Fluent</dd>
+            <dt>Flow Regime</dt>
+            <dd>Transient, incompressible laminar natural convection</dd>
+            <dt>Phase Change</dt>
+            <dd>Enthalpy&ndash;porosity formulation, Boussinesq approximation driven buoyancy</dd>
+            <dt>Coupling</dt>
+            <dd>Buoyancy-driven convection coupled with latent enthalpy</dd>
+            <dt>DoE Method</dt>
+            <dd>Taguchi L<sub>9</sub> Analysis</dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ===== 3. Numerical Verification Protocol ===== -->
+      <section id="verification">
+        <h2>Numerical verification protocol</h2>
+        <p class="lede">
+          Every numerical simulation needs to be grounded in reality. Therefore, it needs to be verified and validated.
+        </p>
+        <ul class="obs">
+          <li>
+            <b>Mesh independence study:</b>
+            3 systematically structured mesh levels are simulated to confirm convergence of solution independently of
+            mesh refinement.
+          </li>
+          <li>
+            <b>Time-step (&Delta;t) independence:</b>
+            Validates that solution quality and accuracy are not significantly affected by the choice of time step size.
+          </li>
+          <li>
+            <b>Experimental benchmark:</b> Results are validated against experimental data from the literature with
+            similar geometry and identical physics.
+          </li>
+        </ul>
+      </section>
+
+      <!-- ===== 4. Taguchi Optimization Framework ===== -->
+      <section id="optimization">
+        <h2>Design of Experiments</h2>
+        <p class="lede">
+          Structured parameter screening using orthogonal arrays and Signal-to-Noise (S/N) ratios
+          to weigh thermal gain against hydraulic cost.
+        </p>
+        <p>
+          Enhancing heat transfer in an LHTES unit often introduces competing penalties: adding extended
+          surface area or altering flow passages can boost charging rate while simultaneously increasing HTF pumping
+          losses. Taguchi-Grey relational analysis and Analysis of Variance (ANOVA) are used to identify the optimal
+          configuration.
+        </p>
+        <div class="tbl">
+          <table>
+            <thead>
+              <tr>
+                <th>Evaluation Criteria</th>
+                <th>Taguchi S/N Criterion</th>
+                <th>Engineering Objective</th>
+                <th>Role within scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="key">
+                <td>Thermal Charging Performance</td>
+                <td>Larger-is-Better (S/N<sub>L</sub>)</td>
+                <td>Maximize heat transfer rate &amp; liquid fraction progression</td>
+                <td>Primary driver of charging / discharging efficiency</td>
+              </tr>
+              <tr>
+                <td>Hydraulic Cost</td>
+                <td>Smaller-is-Better (S/N<sub>S</sub>)</td>
+                <td>Minimize HTF pressure drop across the passage</td>
+                <td>Constrains pumping-power penalty</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Mahmoud Eldeeb, 2026. Ongoing Undergraduate Research at METU (Advisor: Prof. Dr. &Ouml;zg&uuml;r Bayer).
+      Methodology overview &mdash; proprietary geometry and unpublished data omitted.
+    </div>
+  </footer>
+</body>
+
+</html>

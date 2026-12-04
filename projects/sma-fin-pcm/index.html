@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mahmoud Eldeeb | Thermo-Mechanical Fin Actuation in PCM</title>
+  <meta name="description"
+    content="Completed computational study: custom C UDF solver extension and dynamic meshing in ANSYS Fluent for thermally actuated SMA annular fins in a 2D axisymmetric PCM storage unit.">
+  <link rel="stylesheet" href="../../assets/css/study.css">
+</head>
+
+<body>
+
+  <!-- ===== Top Navigation Bar ===== -->
+  <nav>
+    <div class="wrap">
+      <a class="nav-brand" href="../../index.html">Mahmoud Eldeeb</a>
+      <a class="nav-section" href="../index.html">Projects</a>
+      <a href="#overview">Overview</a>
+      <a href="#actuation">Actuation schematic</a>
+      <a href="#udf-loop">C UDF loop</a>
+      <a href="#verification">UDF Implementation</a>
+      <a href="#conclusions">Conclusions</a>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Banner ===== -->
+  <header class="hero" id="top">
+    <div class="wrap">
+      <p class="hero-eyebrow">Completed Computational Study &middot; 2026</p>
+      <h1>Thermo-Mechanical Dynamic Mesh implementation for Fin Actuation in PCM Storage</h1>
+      <p class="hero-lead">
+        A dynamic-meshing study in ANSYS Fluent using coupled User-Defined
+        Functions (UDF) to simulate thermally actuated annular fin
+        inside a shell-and-tube PCM storage unit.
+      </p>
+      <div class="facts">
+        <div><strong>2D Axisymmetric</strong><span>shell-and-tube PCM unit</span></div>
+        <div><strong> Coupled C UDF</strong><span>custom Fluent solver extension</span></div>
+        <div><strong>Dynamic Mesh</strong><span>smoothing and remeshing based</span></div>
+        <div><strong>MATLAB</strong><span>fin deflection solver</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== 1. Coupled Multiphysics Overview ===== -->
+    <section id="overview">
+      <h2>Coupled multiphysics &amp; solver setup</h2>
+      <p class="lede">
+        A heated annular fin deforms dynamically in response to local PCM thermal fields,
+        extending heat transfer paths as melting progresses.
+      </p>
+
+      <div class="two">
+        <div>
+          <p>
+            In conventional shell-and-tube latent heat storage units, stationary annular fins remain locked in
+            a fixed plane throughout charging, leaving upper or far-field phase-change material (PCM) pockets
+            slow to melt once local natural convection stalls. The dynamic fin proposed is inspired by shape memory
+            alloys (SMA), it offers a passive
+            thermo-mechanical solution: as the fin warms past its austenite transformation range, internal
+            phase transformation strain drives controlled bending into the PCM domain.
+          </p>
+          <p>
+            Because standard commercial CFD setups treat solid fin walls as rigid boundaries, modeling a
+            thermally actuated fin requires extending the solver directly. In this study, a 2D axisymmetric
+            transient phase-change simulation was coupled with custom C User-Defined Functions (UDFs) in
+            ANSYS Fluent so that thermal field updates continuously inform structural deflection and
+            computational mesh motion at every time step.
+          </p>
+          <p>
+            A MATLAB script predicting fin deflection is used to solve for an annular fin deflection profile
+            (Timoshenko, 1940). The result is then assigned as a prescribed motion driven by the local PCM temperature.
+          </p>
+        </div>
+        <dl class="spec">
+          <dt>Tools</dt>
+          <dd>ANSYS Fluent (C UDFs), MATLAB</dd>
+          <dt>Domain</dt>
+          <dd>2D axisymmetric shell-and-tube PCM unit</dd>
+          <dt>Phase Change</dt>
+          <dd>Transient enthalpy&ndash;porosity PCM melting model</dd>
+          <dt>Actuation Driver</dt>
+          <dd>Prescribed temperature-dependent motion</dd>
+          <dt>UDF Hooks</dt>
+          <dd><code>DEFINE_INIT</code>, <code>DEFINE_ADJUST</code>, <code>DEFINE_GRID_MOTION</code></dd>
+          <dt>Mesh Handling</dt>
+          <dd>Smooth boundary &amp; interior node deformation</dd>
+          <dt>Verification</dt>
+          <dd>MATLAB tip-deflection kinematics &amp; static-fin baselines</dd>
+          <dt>Boundary Conditions</dt>
+          <dd>Constant temperature fin surface, constant temperature HTF tube surface, adiabatic outer boundary</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== 2. Interactive Static vs. Thermally Actuated Fin Schematic ===== -->
+    <section id="actuation">
+      <h2>Static vs. thermally actuated fin schematic*</h2>
+      <p class="lede">
+        Switch between the static baseline and thermally actuated SMA state, or drag the transformation
+        slider to observe how fin deflection, mesh lines, and melt zone respond to temperature.
+      </p>
+
+      <div class="schematic-box">
+        <div class="ctrl">
+          <div class="seg" role="group" aria-label="Fin configuration mode">
+            <button type="button" data-fin-mode="static" aria-pressed="false">Static Fin Baseline</button>
+            <button type="button" data-fin-mode="sma" aria-pressed="true">Thermally Actuated SMA Fin</button>
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <label for="sma-progress">Thermal Transformation Progress (T &rarr; A<sub>f</sub>):</label>
+          <input id="sma-progress" type="range" min="0" max="100" value="85">
+          <span class="slider-val" id="sma-progress-val">85% Actuated</span>
+        </div>
+
+        <svg class="schematic-svg" viewBox="0 0 760 320" role="img"
+          aria-label="2D axisymmetric schematic comparing static baseline fin and thermally actuated SMA fin with dynamic mesh lines">
+          <defs>
+            <linearGradient id="htfWall" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#12212c" />
+              <stop offset="100%" stop-color="#1f3749" />
+            </linearGradient>
+            <marker id="smaArrowTip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+              orient="auto-start-reverse">
+              <path d="M 0,1 L 10,5 L 0,9 z" fill="#1c6e8c" />
+            </marker>
+            <marker id="gravArrowTip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+              orient="auto">
+              <path d="M 0,1 L 10,5 L 0,9 z" fill="#12212c" />
+            </marker>
+          </defs>
+
+          <!-- Axisymmetric centerline & HTF wall -->
+          <line x1="36" y1="26" x2="36" y2="294" stroke="#53636f" stroke-width="1.5" stroke-dasharray="6 4" />
+          <text x="24" y="160" text-anchor="middle" fill="#53636f" font-size="11" font-weight="700"
+            transform="rotate(-90 24 160)">AXIS (r = 0)</text>
+
+          <rect x="58" y="34" width="38" height="252" fill="url(#htfWall)" />
+          <text x="77" y="160" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700"
+            transform="rotate(-90 77 160)">HTF WALL</text>
+
+          <!-- PCM Shell Unit -->
+          <rect x="96" y="34" width="444" height="252" fill="#f4f6f8" stroke="#12212c" stroke-width="2" />
+
+          <!-- Gravity vector (pointing downward) -->
+          <line x1="514" y1="48" x2="514" y2="94" stroke="#12212c" stroke-width="2" marker-end="url(#gravArrowTip)" />
+          <text x="524" y="75" fill="#12212c" font-size="13" font-weight="700">g</text>
+
+          <!-- Dynamic mesh lines updated by sma.js -->
+          <g id="sma-mesh-lines" stroke="#c3cdd4" stroke-width="1.15" fill="none">
+            <path id="mesh-top-1" d="M 96,64 C 210,64 330,66 445,68 L 540,68" />
+            <path id="mesh-top-2" d="M 96,92 C 210,92 330,98 445,104 L 540,104" />
+            <path id="mesh-bot-1" d="M 96,154 C 210,154 330,174 445,196 L 540,196" />
+            <path id="mesh-bot-2" d="M 96,196 C 210,196 330,210 445,224 L 540,224" />
+            <path id="mesh-bot-3" d="M 96,242 C 210,242 330,248 445,254 L 540,254" />
+            <line x1="175" y1="34" x2="175" y2="286" />
+            <line x1="255" y1="34" x2="255" y2="286" />
+            <line x1="335" y1="34" x2="335" y2="286" />
+            <line x1="415" y1="34" x2="415" y2="286" />
+            <line x1="490" y1="34" x2="490" y2="286" />
+          </g>
+
+          <!-- Melt Envelope (dynamically scales downward with actuation) -->
+          <path id="sma-melt-env"
+            d="M 96,76 C 225,78 345,82 428,108 C 470,134 474,196 444,218 C 355,244 230,236 96,232 Z" fill="#c9411c"
+            fill-opacity="0.16" stroke="#c9411c" stroke-width="1.8" stroke-dasharray="5 4" />
+
+          <!-- Static baseline reference ghost -->
+          <rect x="96" y="114" width="290" height="12" fill="#53636f" fill-opacity="0.24" stroke="#53636f"
+            stroke-width="1.2" stroke-dasharray="4 3" />
+
+          <!-- Active Fin Geometry updated by sma.js (bends downward) -->
+          <path id="sma-fin-shape" d="M 96,114 C 195,114 285,134 373,186 L 367,196 C 281,146 193,126 96,126 Z"
+            fill="#c9411c" stroke="#12212c" stroke-width="1.6" />
+
+          <!-- Tip displacement indicator (downward) -->
+          <path id="sma-disp-arrow" d="M 392,120 Q 408,152 390,184" fill="none" stroke="#1c6e8c" stroke-width="2.2"
+            marker-end="url(#smaArrowTip)" />
+          <text id="sma-disp-label" x="408" y="156" fill="#1c6e8c" font-size="12" font-weight="700">Tip
+            &delta;(T)</text>
+
+          <!-- Right-hand Callout Box -->
+          <rect x="562" y="34" width="176" height="252" rx="4" fill="#ffffff" stroke="#c9d2d8" />
+          <text x="576" y="60" fill="#12212c" font-size="13" font-weight="700">2D Axisymmetric Cell</text>
+          <text x="576" y="84" fill="#53636f" font-size="12">Static baseline:</text>
+          <text x="576" y="100" fill="#53636f" font-size="12">Fixed horizontal fin;</text>
+          <text x="576" y="116" fill="#53636f" font-size="12">rigid boundary mesh.</text>
+          <text x="576" y="148" fill="#12212c" font-size="12" font-weight="700">SMA actuated:</text>
+          <text x="576" y="164" fill="#53636f" font-size="12">Local T triggers strain;</text>
+          <text x="576" y="180" fill="#53636f" font-size="12">fin sweeps downward and</text>
+          <text x="576" y="196" fill="#53636f" font-size="12">remeshes smoothly via</text>
+          <text x="576" y="212" fill="#c9411c" font-size="11.5" font-weight="700">DEFINE_GRID_MOTION</text>
+          <text x="576" y="244" fill="#53636f" font-size="12">Positive cell volumes</text>
+          <text x="576" y="260" fill="#53636f" font-size="12">preserved every &Delta;t.</text>
+        </svg>
+
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:#c9411c"></span>Thermally Actuated SMA Fin
+            &amp; Melt Envelope</span>
+          <span class="legend-item"><span class="swatch" style="background:rgba(83,99,111,.3)"></span>Static Fin
+            Baseline Reference</span>
+          <span class="legend-item"><span class="swatch" style="background:#c3cdd4"></span>Deforming Fluid Mesh
+            Grid</span>
+        </div>
+
+        <div class="readout four">
+          <div><strong id="sma-ro-mode">Thermally Actuated SMA</strong><span>Fin configuration</span></div>
+          <div><strong id="sma-ro-phase">Martensite &rarr; Austenite (85%)</strong><span>SMA phase state</span></div>
+          <div><strong id="sma-ro-mesh">Smooth Dynamic Deformation</strong><span>Mesh strategy</span></div>
+          <div><strong id="sma-ro-effect">Dynamic sweep reaches lower PCM</strong><span>Thermal impact</span></div>
+        </div>
+        <p
+          style="color:var(--mute);font-size:0.85rem;max-width:none;margin-top:18px;padding-top:12px;border-top:1px solid #e2e8f0">
+          *Image is arbitrary and does not reflect actual fin geometry or accurate meltzone propagation.
+        </p>
+        <!--
+        OPTIONAL DROP-IN IMAGE SLOT:
+        Replace this comment block if you add exported Fluent contour / mesh images in projects/sma-fin-pcm/images/:
+        <figure class="figure-slot">
+          <img src="images/sma-mesh-deflection.png" alt="Deformed computational mesh around actuated SMA fin">
+          <figcaption>Dynamic mesh deformation around the deflected annular fin without negative cell volumes.</figcaption>
+        </figure>
+      -->
+      </div>
+    </section>
+
+    <!-- ===== 3. Custom C UDF Solver Loop ===== -->
+    <section id="udf-loop">
+      <h2>Custom C UDF solver architecture</h2>
+      <p class="lede">
+        How <code>DEFINE_INIT</code>, <code>DEFINE_ADJUST</code>, and <code>DEFINE_GRID_MOTION</code> couple
+        thermal physics to mesh motion.
+      </p>
+
+      <ol class="flow" aria-label="Fluent C UDF coupled solver loop">
+        <li class="flow-step">
+          <span class="flow-num">Step 01 &middot; Initialization</span>
+          <span class="flow-title"><code>DEFINE_INIT</code></span>
+          <span class="flow-sub">Initialize state fields &amp; UDMs at t = 0</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Step 02 &middot; Coupling</span>
+          <span class="flow-title"><code>DEFINE_ADJUST</code></span>
+          <span class="flow-sub">Extract fin temperature &amp; compute target deflection</span>
+        </li>
+        <li class="flow-step">
+          <span class="flow-num">Step 03 &middot; Motion and remeshing</span>
+          <span class="flow-title"><code>DEFINE_GRID_MOTION</code></span>
+          <span class="flow-sub">Deform mesh smoothly &rarr; next &Delta;t</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== 4. UDF Implementation ===== -->
+    <section id="verification">
+      <h2>UDF Implementation</h2>
+      <ul class="obs">
+        <li>
+          <b>Basic logic:</b> The UDF uses a melt-front tracking algorithm to determine the position of the
+          liquid&ndash;solid interface and records the temperature and position of the nodes that have the same
+          horizontal
+          distance as the fin tip (with a small margin of error). The vertical position of the node is then used to
+          describe where the bottom of the fin tip needs to be positioned for the next iteration. The deflection
+          profile equation dictates how the rest of the fin deforms.
+        </li>
+        <li>
+          <b>Interface tracking algorithm:</b> The UDF checks the temperature of each node in vertical alignment with
+          the fin and checks if it is between the solidus and liquidus temperatures of the PCM. The lowest node within
+          this temperature range is considered to be the melt front.
+        </li>
+        <li>
+          <b>Dynamic meshing:</b> The dynamic meshing follows the UDF profile to deform the mesh without causing
+          negative cell volumes. Nodes that are looped through are flagged to prevent meshing errors and divergence.
+        </li>
+      </ul>
+
+      <details class="code-reveal">
+        <summary>UDF snippet: <code>DEFINE_INIT(save_initial_coords, domain)</code></summary>
+        <pre><code>DEFINE_INIT(save_initial_coords, domain)
+{
+    if (coords_saved) return;
+    coords_saved = 1;
+
+    Thread *t;
+    Node   *v;
+    face_t  f;
+    int     n, max_id = 0;
+
+    thread_loop_f(t, domain)
+    {
+        begin_f_loop(f, t)
+            for (n = 0; n &lt; F_NNODES(f, t); n++)
+            {
+                v = F_NODE(f, t, n);
+                if (NODE_ID(v) &gt; max_id) max_id = NODE_ID(v);
+            }
+        end_f_loop(f, t)
+    }
+
+    node_y0_size = max_id + 1;
+    node_y0 = (real *)calloc(node_y0_size, sizeof(real));
+
+    thread_loop_f(t, domain)
+    {
+        begin_f_loop(f, t)
+            for (n = 0; n &lt; F_NNODES(f, t); n++)
+            {
+                v = F_NODE(f, t, n);
+                node_y0[NODE_ID(v)] = NODE_Y(v);
+            }
+        end_f_loop(f, t)
+    }
+
+    Message("save_initial_coords: stored %d nodes\n", node_y0_size);
+}</code></pre>
+      </details>
+    </section>
+
+    <!-- ===== 5. Conclusions ===== -->
+    <section id="conclusions">
+      <h2>Conclusions</h2>
+      <ul class="obs">
+        <li>
+          Coupling <code>DEFINE_ADJUST</code> thermal field sampling with <code>DEFINE_GRID_MOTION</code> boundary
+          updates successfully drives temperature-dependent fin deflection in ANSYS Fluent without solver divergence
+          or negative-volume mesh collapse.
+        </li>
+        <li>
+          Quantitative validation against published reference data could not be completed due to unreported data,
+          specifically PCM thermophysical properties and solver settings.
+          The cost of SMA alloys and their difficulty to work with ruled out experimentation for now.
+        </li>
+        <li>
+          Consequently, this study serves as a verified custom solver-coupling and dynamic-mesh framework rather than
+          a physically calibrated predictive model.
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Mahmoud Eldeeb, 2026. Coupled C UDF &amp; dynamic-mesh simulations in Ansys Fluent.
+    </div>
+  </footer>
+
+  <script src="js/sma.js"></script>
+</body>
+
+</html>

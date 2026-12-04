@@ -1,0 +1,418 @@
+/* ==========================================================================
+   STUDY PAGE STYLES  (shared by research/* and projects/* study pages)
+   Matches the visual system of projects/heatsink-cfd/css/style.css while
+   adding reusable interactive workflow, schematic, and UDF-loop components
+   so new pages only require clean, semantic HTML edits.
+   ========================================================================== */
+
+:root {
+  --bg: #fff;
+  --ink: #12212c;
+  --mute: #53636f;
+  --line: #c9d2d8;
+  --soft: #f4f6f8;
+  --panel: #fff;
+  --cool: #1c6e8c;
+  --heat: #c9411c;
+  --dark: #12212c;
+  --on-dark: #e9eef1;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+a { color: var(--cool); }
+:focus-visible { outline: 3px solid var(--heat); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* Inline monospace pills (UDF macros, solver terms, DoE tags) */
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .88em;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1px 6px;
+  color: var(--ink);
+}
+
+/* 1. Sticky top navigation bar */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--dark);
+  color: var(--on-dark);
+}
+nav .wrap {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  height: 52px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+nav a {
+  color: var(--on-dark);
+  text-decoration: none;
+  font-size: 15px;
+  opacity: .8;
+}
+nav a:hover { opacity: 1; text-decoration: underline; }
+nav a.nav-brand {
+  margin-right: auto;
+  font-weight: 600;
+  font-size: 1rem;
+  opacity: 1;
+}
+nav a.nav-section {
+  font-size: 13px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border: 1px solid rgba(233, 238, 241, .28);
+  border-radius: 3px;
+  opacity: .9;
+}
+nav a.nav-section:hover {
+  border-color: var(--on-dark);
+  text-decoration: none;
+}
+
+/* 2. Dark Hero & KPI Facts */
+header.hero {
+  background: var(--dark);
+  color: var(--on-dark);
+  padding: 56px 0 64px;
+}
+.hero .wrap { display: block; }
+.hero-eyebrow {
+  margin: 0 0 10px;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #f08d72;
+}
+.hero h1 {
+  font-size: clamp(2.1rem, 4.8vw, 3.45rem);
+  line-height: 1.07;
+  margin: 0 0 18px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.hero p.hero-lead {
+  margin: 0 0 14px;
+  max-width: 72ch;
+  color: #c4d0d7;
+}
+.facts {
+  display: flex;
+  gap: 28px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.facts div {
+  border-left: 3px solid var(--heat);
+  padding-left: 12px;
+}
+.facts strong {
+  display: block;
+  font-size: 1.4rem;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.facts span {
+  font-size: .88rem;
+  color: #a9b8c1;
+}
+
+/* 3. Sections & Typography */
+section { padding: 64px 0 8px; }
+h2 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -.01em; }
+h3 { font-size: 1.2rem; margin: 26px 0 8px; }
+.lede { color: var(--mute); max-width: 68ch; margin: 0 0 26px; }
+p { max-width: 72ch; margin: 0 0 14px; }
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+dl.spec {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 18px;
+}
+dl.spec dt { color: var(--mute); font-weight: 600; }
+dl.spec dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* 4. Tables */
+.tbl { overflow-x: auto; margin: 18px 0; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 560px;
+  background: var(--panel);
+}
+th, td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+table.num th, table.num td { text-align: right; }
+table.num th:first-child, table.num td:first-child { text-align: left; }
+thead th { background: var(--dark); color: #fff; font-weight: 600; }
+tr.key td { background: #fdeee9; font-weight: 600; }
+caption {
+  caption-side: bottom;
+  text-align: left;
+  color: var(--mute);
+  font-size: .9rem;
+  padding-top: 8px;
+}
+
+/* 5. Controls, Segmented Buttons & Readouts */
+.ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.seg { display: flex; flex-wrap: wrap; border: 1px solid var(--ink); }
+.seg button {
+  font: inherit;
+  font-size: .93rem;
+  background: #fff;
+  border: 0;
+  padding: 7px 14px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: background .12s, color .12s;
+}
+.seg button + button { border-left: 1px solid var(--ink); }
+.seg button:hover { background: var(--soft); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+.readout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+.readout.four { grid-template-columns: repeat(4, 1fr); }
+.readout div { border-left: 3px solid var(--cool); padding-left: 10px; }
+.readout strong {
+  display: block;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.readout span { font-size: .85rem; color: var(--mute); }
+
+/* 6. Notes, Bullets & Footnotes */
+.note {
+  background: var(--soft);
+  border-left: 4px solid var(--heat);
+  padding: 12px 16px;
+  margin: 18px 0;
+  max-width: 72ch;
+}
+.note.cool { border-left-color: var(--cool); }
+.obs { margin: 14px 0 0; padding-left: 20px; }
+.obs li { margin-bottom: 8px; max-width: 74ch; }
+.footnote {
+  color: var(--mute);
+  font-size: .86rem;
+  max-width: none;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* 7. Static Methodology / Solver Flowcharts */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 20px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.flow-step {
+  position: relative;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  padding: 14px 14px 16px;
+}
+.flow-step::after {
+  content: "\2192";
+  position: absolute;
+  right: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mute);
+  font-weight: 700;
+  font-size: .9rem;
+  pointer-events: none;
+}
+.flow-step:last-child::after { content: none; }
+.flow-num {
+  display: block;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--heat);
+  margin-bottom: 4px;
+}
+.flow-title {
+  display: block;
+  font-weight: 700;
+  font-size: .98rem;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+.flow-sub {
+  display: block;
+  font-size: .84rem;
+  color: var(--mute);
+  line-height: 1.35;
+}
+
+/* Optional collapsible code block */
+details.code-reveal {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+}
+details.code-reveal summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: .95rem;
+  color: var(--ink);
+  user-select: none;
+}
+details.code-reveal summary:hover { color: var(--heat); }
+details.code-reveal pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+details.code-reveal pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* 8. Interactive Schematic / Contour Frames & Sliders */
+.schematic-box {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 18px;
+}
+.schematic-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #fbfcfd;
+  border: 1px solid #e4eaee;
+}
+.slider-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 14px 0 4px;
+}
+.slider-row label { font-size: .93rem; font-weight: 600; }
+.slider-row input[type="range"] {
+  flex: 1 1 220px;
+  max-width: 340px;
+  accent-color: var(--heat);
+  cursor: pointer;
+}
+.slider-val {
+  font-variant-numeric: tabular-nums;
+  font-size: .9rem;
+  color: var(--mute);
+  min-width: 14ch;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 12px;
+  font-size: .86rem;
+  color: var(--mute);
+}
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.swatch {
+  width: 13px;
+  height: 13px;
+  display: inline-block;
+  border: 1px solid rgba(18, 33, 44, .2);
+}
+
+/* Optional drop-in slot for future exported Fluent/MATLAB PNGs */
+.figure-slot {
+  margin-top: 18px;
+  border: 1px dashed var(--line);
+  padding: 14px 16px;
+  background: var(--soft);
+  color: var(--mute);
+  font-size: .9rem;
+}
+.figure-slot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+}
+
+/* 9. Footer */
+footer {
+  margin-top: 72px;
+  background: var(--dark);
+  color: #a9b8c1;
+  padding: 26px 0;
+  font-size: .92rem;
+}
+
+/* 10. Responsive & Accessibility */
+@media (max-width: 980px) {
+  .flow { grid-template-columns: 1fr; gap: 12px; }
+  .flow-step::after {
+    content: "\2193";
+    right: 16px;
+    top: auto;
+    bottom: -16px;
+    transform: none;
+  }
+}
+@media (max-width: 860px) {
+  .two,
+  .readout,
+  .readout.four { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .seg button { transition: none; }
+}
